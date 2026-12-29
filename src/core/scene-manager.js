@@ -118,6 +118,30 @@ export class SceneManager {
     });
     if (this.brandPill && meta) {
       this.brandPill.title = `Scene ${meta.code} — ${meta.title}`;
+      const isTx404 = this.activeIndex === 0;
+      if (isTx404) {
+        if (!this.brandPill.classList.contains('tx404-mode')) {
+          this.brandPill.classList.add('tx404-mode');
+          this.brandPill.setAttribute('aria-label', 'Incoming Transmission 404 — Live');
+          this.brandPill.innerHTML =
+            '<span class="tx404-scan" aria-hidden="true"></span>' +
+            '<span class="tx404-top">' +
+              '<span class="tx404-signal">' +
+                '<span class="brand-dot tx404-dot"></span>' +
+                '<span class="tx404-kicker">INCOMING TRANSMISSION</span>' +
+              '</span>' +
+              '<span class="tx404-live">LIVE</span>' +
+            '</span>' +
+            '<span class="tx404-main">TRANSMISSION <span class="tx404-code" data-code="404">404</span></span>' +
+            '<span class="tx404-sub">SOURCE: UNKNOWN &middot; DESTINATION: MISSWISS</span>';
+        }
+      } else if (this.brandPill.classList.contains('tx404-mode')) {
+        this.brandPill.classList.remove('tx404-mode');
+        this.brandPill.removeAttribute('aria-label');
+        this.brandPill.innerHTML =
+          '<span class="brand-dot"></span>' +
+          '<span class="brand-name">THE MOONLIT REALM</span>';
+      }
       // Scenes 03–06 artworks already include the painted top-left pill
       this.brandPill.style.opacity = this.activeIndex >= 2 ? '0' : '1';
       this.brandPill.style.pointerEvents = this.activeIndex >= 2 ? 'none' : 'auto';

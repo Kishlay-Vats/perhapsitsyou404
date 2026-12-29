@@ -8,7 +8,7 @@ import { SoundEngine } from './audio/sound-engine.js?v=solo1';
 import { SparkOverlay } from './effects/spark-overlay.js';
 import { FullFrameMorph } from './effects/full-frame-morph.js';
 import { TransitionController } from './core/transition-controller.js';
-import { SceneManager } from './core/scene-manager.js';
+import { SceneManager } from './core/scene-manager.js?v=tx404';
 import { Scene01Entrance } from './scenes/scene-01-entrance.js';
 import { Scene02WorldBuilder } from './scenes/scene-02-world-builder.js';
 import { Scene03Exploration } from './scenes/scene-03-exploration.js';
