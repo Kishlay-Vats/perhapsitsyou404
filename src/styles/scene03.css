@@ -1,0 +1,110 @@
+/* Scene 03 — The Moonlit Quest (isolated styles, zero edits to Scenes 01 & 02) */
+.s03-badge {
+  pointer-events: none;
+  gap: 10px;
+}
+
+.s03-count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(18, 9, 44, 0.72);
+  border: 1px solid rgba(255, 212, 82, 0.45);
+  font-size: 0.65rem;
+  color: #fff3c4;
+}
+
+.s03-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 212, 82, 0.72);
+  background: rgba(18, 8, 42, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fffdf7;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s;
+}
+
+.s03-pin:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: var(--lime-accent);
+  box-shadow: 0 0 18px rgba(240, 72, 224, 0.55);
+}
+
+.s03-pin.done {
+  border-color: var(--lime-accent);
+  background: rgba(34, 16, 68, 0.88);
+}
+
+.s03-pin-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #ffd452 55%, #f048e0 100%);
+  box-shadow: 0 0 10px #ffd452;
+  animation: moonPulse 1.9s ease-in-out infinite;
+}
+
+.s03-pin.done .s03-pin-dot {
+  background: var(--lime-accent);
+  box-shadow: 0 0 10px var(--lime-accent);
+}
+
+.s03-sign-hotspot {
+  border-radius: 16px;
+}
+
+/* Dedicated Mobile Portrait Stage for Scene 03 */
+.s03-mobile-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.s03-mobile-panda-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 92px;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.s03-mobile-panda {
+  height: min(38vh, 320px);
+  width: auto;
+  max-width: 94vw;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 99%);
+  filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.55));
+  animation: pandaIdleFloat 3.8s ease-in-out infinite;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.s03-mobile-panda.boop {
+  transform: scale(1.06) translateY(-8px);
+}
+
+.s03-m-riddle { left: 26%; top: 30%; z-index: 4; }
+.s03-m-gadget { left: 26%; top: 41%; z-index: 4; }
+.s03-m-memory { left: 26%; top: 52%; z-index: 4; }
+
+@media (max-width: 640px) {
+  .s03-badge { top: 58px; left: 14px; font-size: 0.62rem; }
+}

@@ -1,0 +1,70 @@
+/* Shared hotspot styling for Scenes 03–06 interactive WebGL2 plates */
+.plate-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plate-hotspot:hover,
+.plate-hotspot:focus-visible {
+  border-color: rgba(255, 212, 82, 0.72);
+  box-shadow: 0 0 24px rgba(240, 72, 224, 0.42), inset 0 0 18px rgba(255, 212, 82, 0.16);
+}
+
+.plate-hotspot.riddle-correct {
+  border-color: #c8f92e;
+  box-shadow: 0 0 32px rgba(200, 249, 46, 0.72), inset 0 0 20px rgba(200, 249, 46, 0.28);
+}
+
+.plate-hotspot.riddle-wrong {
+  border-color: #ff6b8b;
+  box-shadow: 0 0 24px rgba(255, 107, 139, 0.62);
+}
+
+.plate-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(16, 7, 38, 0.78);
+  border: 1px solid rgba(255, 212, 82, 0.55);
+  color: #fffdf7;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.plate-hint {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 7, 38, 0.62);
+  border: 1px solid rgba(216, 200, 255, 0.3);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft-lavender);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .plate-hint { top: 58px; font-size: 0.58rem; padding: 3px 9px; }
+}

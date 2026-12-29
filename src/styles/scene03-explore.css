@@ -1,0 +1,92 @@
+/* Scene 03 — Page 03 Exploration Portrait Masterpiece (isolated styles) */
+.p3-badge {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(14, 7, 36, 0.68);
+  border: 1px solid rgba(255, 212, 82, 0.44);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #fff3c4;
+  pointer-events: none;
+}
+
+.p3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime-accent);
+  box-shadow: 0 0 10px var(--lime-accent);
+}
+
+.p3-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 212, 82, 0.18);
+  border: 1px solid rgba(255, 212, 82, 0.42);
+  font-size: 0.62rem;
+  color: #ffe899;
+}
+
+.p3-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 212, 82, 0.78);
+  background: rgba(16, 7, 38, 0.76);
+  color: #fffdf7;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  z-index: 8;
+}
+
+.p3-spot:hover, .p3-spot.found {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: var(--lime-accent);
+  box-shadow: 0 0 22px rgba(240, 72, 224, 0.58);
+}
+
+.p3-spot-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6, #ffd452 55%, #f048e0);
+  box-shadow: 0 0 10px #ffd452;
+  animation: moonPulse 2s ease-in-out infinite;
+}
+
+.p3-spot.found .p3-spot-dot {
+  background: var(--lime-accent);
+  box-shadow: 0 0 10px var(--lime-accent);
+}
+
+.p3-panda-hotspot {
+  z-index: 7;
+  border-radius: 24px;
+}
+
+@media (max-width: 640px) {
+  .p3-badge { top: 14px; left: 12px; font-size: 0.58rem; padding: 5px 10px; }
+  .p3-spot { font-size: 0.62rem; padding: 4px 10px 4px 7px; }
+}

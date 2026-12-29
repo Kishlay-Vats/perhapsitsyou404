@@ -1,0 +1,330 @@
+/* Clean 3-Plane Cinematic Styles for Scenes 03, 04, 05 & 06 */
+.cm-badge {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(14, 7, 36, 0.64);
+  border: 1px solid rgba(255, 212, 82, 0.42);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #fff3c4;
+  pointer-events: none;
+}
+
+.cm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime-accent);
+  box-shadow: 0 0 10px var(--lime-accent);
+}
+
+.cm-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Single Hero Panda Sprite (never duplicated!) */
+.cm-panda {
+  position: absolute;
+  bottom: 84px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.cm-panda img {
+  height: min(40vh, 340px);
+  width: auto;
+  max-width: 88vw;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 99%);
+  filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.52));
+  animation: pandaIdleFloat 3.8s ease-in-out infinite;
+}
+
+.cm-panda-left { left: 50%; transform: translateX(-50%); }
+.cm-panda-center { left: 50%; transform: translateX(-50%); }
+.cm-panda-finale { left: 26%; transform: translateX(-50%); bottom: 82px; }
+.cm-panda-finale img { height: min(30vh, 250px); }
+
+@media (min-width: 900px) {
+  .cm-panda-left { left: 22%; bottom: 48px; }
+  .cm-panda-left img { height: min(56vh, 490px); }
+  .cm-panda-center { left: 22%; bottom: 48px; }
+  .cm-panda-center img { height: min(54vh, 470px); }
+  .cm-panda-finale { left: 22%; bottom: 46px; }
+  .cm-panda-finale img { height: min(50vh, 430px); }
+}
+
+/* Scene 03 Exploration Landmark Pills */
+.cm-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px 6px 9px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 212, 82, 0.72);
+  background: rgba(16, 7, 38, 0.78);
+  color: #fffdf7;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cm-pill:hover, .cm-pill.found {
+  transform: translate(-50%, -50%) scale(1.07);
+  border-color: var(--lime-accent);
+  box-shadow: 0 0 22px rgba(240, 72, 224, 0.55);
+}
+
+.cm-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6, #ffd452 55%, #f048e0);
+  box-shadow: 0 0 10px #ffd452;
+}
+
+.cm-pill.found .cm-pill-dot {
+  background: var(--lime-accent);
+  box-shadow: 0 0 10px var(--lime-accent);
+}
+
+.cm-s03-sky { left: 78%; top: 15%; }
+.cm-s03-cas { left: 48%; top: 24%; }
+.cm-s03-br  { left: 56%; top: 43%; }
+
+/* Scene 04 Mischief Relics & Chaos Button */
+.cm-relic {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 212, 82, 0.72);
+  background: radial-gradient(circle at 35% 30%, rgba(168, 85, 247, 0.56), rgba(20, 8, 48, 0.84));
+  color: #fff;
+  font-family: var(--font-display);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 22px rgba(240, 72, 224, 0.45);
+  animation: pandaIdleFloat 3.4s ease-in-out infinite;
+}
+
+.cm-relic span { font-size: 1.4rem; }
+.cm-relic small { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.cm-rel-1 { left: 26%; top: 26%; }
+.cm-rel-2 { left: 74%; top: 26%; animation-delay: -1.1s; }
+.cm-rel-3 { left: 50%; top: 18%; animation-delay: -2.2s; }
+
+.cm-relic.spin { animation: cmRelicSpin 0.6s ease-in-out 2; }
+
+@keyframes cmRelicSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -72%) rotate(180deg) scale(1.18); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+.cm-chaos-btn {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 2px solid var(--lime-accent);
+  background: linear-gradient(135deg, #d946ef, #f97316);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 28px rgba(240, 72, 224, 0.62);
+  transition: transform 0.2s ease;
+}
+
+.cm-chaos-btn:hover { transform: translate(-50%, -50%) scale(1.06); }
+
+/* Scene 05 Serene Appreciation Sanctuary (NO heavy modal box!) */
+.cm-s05-head {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  width: min(560px, 88vw);
+  text-align: center;
+  pointer-events: none;
+}
+
+.cm-kicker {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--warm-gold);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  margin-bottom: 6px;
+}
+
+.cm-serif-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.0rem, 7.6vw, 3.3rem);
+  font-weight: 700;
+  color: #fffdf5;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 212, 82, 0.42);
+  margin-bottom: 10px;
+}
+
+.cm-s05-lead {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(240, 232, 255, 0.92);
+  max-width: 40ch;
+  margin: 0 auto;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.cm-medallion-grid {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translateX(-50%);
+  width: min(560px, 88vw);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.cm-medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 212, 82, 0.45);
+  background: rgba(24, 12, 48, 0.46);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff8e7;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cm-medallion:hover, .cm-medallion.active {
+  transform: translateY(-2px);
+  border-color: var(--warm-gold);
+  background: rgba(255, 212, 82, 0.20);
+  box-shadow: 0 0 24px rgba(255, 212, 82, 0.35);
+}
+
+/* Scene 06 Birthday Finale (Single crisp title, zero overlap!) */
+.cm-finale-hero {
+  position: absolute;
+  left: 50%;
+  top: 11%;
+  transform: translateX(-50%) translateY(14px);
+  width: min(720px, 92vw);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-finale-hero.reveal {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cm-finale-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.15rem, 8.6vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.06;
+  color: #fffdf5;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.82), 0 0 38px rgba(255, 212, 82, 0.65);
+}
+
+.cm-finale-orbs {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translateX(-50%) translateY(12px);
+  width: min(620px, 90vw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.cm-finale-orbs.reveal {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cm-finale-orb {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 212, 82, 0.72);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 238, 175, 0.28), rgba(32, 12, 62, 0.72));
+  color: #fff8e7;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(255, 212, 82, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cm-finale-orb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 26px rgba(255, 212, 82, 0.72);
+}
+
+@media (max-width: 640px) {
+  .cm-badge { top: 14px; left: 12px; font-size: 0.58rem; padding: 5px 10px; }
+  .cm-medallion-grid { top: 47%; gap: 8px; }
+  .cm-medallion { font-size: 0.76rem; padding: 11px 10px; }
+  .cm-finale-orbs { top: 31%; gap: 6px; }
+  .cm-finale-orb { font-size: 0.66rem; padding: 6px 10px; }
+}

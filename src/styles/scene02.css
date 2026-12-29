@@ -1,0 +1,146 @@
+/* Scene 02 — World Builder styles (isolated, zero edits to Scene 01) */
+.s02-badge {
+  pointer-events: none;
+  gap: 10px;
+}
+
+.s02-count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(18, 9, 44, 0.72);
+  border: 1px solid rgba(255, 212, 82, 0.45);
+  font-size: 0.65rem;
+  color: #fff3c4;
+}
+
+.s02-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 212, 82, 0.65);
+  background: rgba(16, 7, 40, 0.68);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s, box-shadow 0.24s;
+}
+
+.s02-spot:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  border-color: var(--lime-accent);
+  box-shadow: 0 0 20px rgba(240, 72, 224, 0.55);
+}
+
+.s02-spot.found {
+  border-color: var(--lime-accent);
+  background: rgba(34, 18, 68, 0.84);
+}
+
+.s02-spot-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #ffd452 55%, #f048e0 100%);
+  box-shadow: 0 0 12px #ffd452;
+  animation: moonPulse 1.9s ease-in-out infinite;
+}
+
+.s02-spot.found .s02-spot-dot {
+  background: var(--lime-accent);
+  box-shadow: 0 0 12px var(--lime-accent);
+}
+
+/* Floating pink cherry-blossom petals */
+.s02-petal-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.s02-petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #ffd1f7 0%, #f472b6 100%);
+  opacity: 0.72;
+  filter: drop-shadow(0 0 6px rgba(240, 72, 224, 0.45));
+  animation: s02PetalFall linear infinite;
+}
+
+@keyframes s02PetalFall {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.78; }
+  88% { opacity: 0.68; }
+  100% { transform: translate3d(-110px, 108vh, 0) rotate(320deg); opacity: 0; }
+}
+
+/* Dedicated Mobile Portrait Stage for Scene 02 (transparent so live WebGL2 shows behind!) */
+.s02-mobile-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.s02-mobile-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+}
+
+.s02-mobile-panda-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 92px;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.s02-mobile-panda {
+  height: min(44vh, 370px);
+  width: auto;
+  max-width: 96vw;
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 99%);
+  filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.55));
+  animation: pandaIdleFloat 3.8s ease-in-out infinite;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.s02-mobile-panda.boop {
+  transform: scale(1.06) translateY(-8px);
+}
+
+.s02-m-castle { left: 48%; top: 24%; z-index: 4; }
+.s02-m-airship { left: 74%; top: 15%; z-index: 4; }
+.s02-m-bridge { left: 72%; top: 43%; z-index: 4; }
+
+.scene-cta-row .magic-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .s02-badge { top: 60px; left: 14px; font-size: 0.64rem; }
+}
